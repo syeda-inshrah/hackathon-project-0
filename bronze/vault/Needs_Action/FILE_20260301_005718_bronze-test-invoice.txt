@@ -1,0 +1,14 @@
+Test invoice for Bronze tier demonstration.
+
+Invoice #BRONZE-001
+Date: 2026-03-01
+Amount: $2,500.00
+
+Services rendered:
+- Bronze tier implementation (12 hours @ $150/hr)
+- FileSystemWatcher development
+- Obsidian vault setup
+- Documentation and testing
+
+Payment terms: Net 30
+Due date: 2026-03-31
