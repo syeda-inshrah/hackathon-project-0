@@ -1,0 +1,36 @@
+# Personal AI Employee - Python Dependencies
+# Python 3.13+ required
+
+# Core dependencies
+python-dotenv==1.0.0        # Environment variable management
+watchdog==4.0.0             # File system monitoring
+
+# Google APIs (for Gmail watcher - Silver tier)
+google-auth==2.27.0
+google-auth-oauthlib==1.2.0
+google-auth-httplib2==0.2.0
+google-api-python-client==2.116.0
+
+# Browser automation (for WhatsApp watcher - Silver tier)
+playwright==1.41.0
+
+# Utilities
+requests==2.31.0            # HTTP requests
+pyyaml==6.0.1              # YAML parsing
+markdown==3.5.2            # Markdown processing
+
+# Logging and monitoring
+structlog==24.1.0          # Structured logging
+
+# Testing
+pytest==8.0.0
+pytest-cov==4.1.0
+pytest-asyncio==0.23.4
+
+# Code quality
+black==24.1.1              # Code formatting
+flake8==7.0.0             # Linting
+mypy==1.8.0               # Type checking
+
+# Optional: Odoo integration (Gold tier)
+# xmlrpc will be used for Odoo JSON-RPC API (built-in to Python)
