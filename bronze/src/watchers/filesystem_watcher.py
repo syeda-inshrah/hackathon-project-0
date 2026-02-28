@@ -342,9 +342,10 @@ def main():
     # Load environment variables
     load_dotenv()
 
-    # Bronze tier defaults (relative to bronze directory)
-    bronze_root = Path(__file__).parent.parent.parent
-    vault_path = os.getenv('VAULT_PATH', str(bronze_root / 'vault'))
+    # Bronze tier defaults (uses root vault)
+    bronze_root = Path(__file__).parent.parent.parent  # bronze/
+    project_root = bronze_root.parent  # AI-employee/
+    vault_path = os.getenv('VAULT_PATH', str(project_root / 'vault'))
     dropzone_path = os.getenv('DROPZONE_PATH', str(bronze_root / 'dropzone'))
     check_interval = int(os.getenv('FILESYSTEM_CHECK_INTERVAL', '5'))
     dry_run = os.getenv('DRY_RUN', 'true').lower() == 'true'

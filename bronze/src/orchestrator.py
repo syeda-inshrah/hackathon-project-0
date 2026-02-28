@@ -39,9 +39,10 @@ class Orchestrator:
         # Setup logging
         self._setup_logging()
 
-        # Configuration (Bronze tier defaults)
-        bronze_root = Path(__file__).parent.parent
-        self.vault_path = os.getenv('VAULT_PATH', str(bronze_root / 'vault'))
+        # Configuration (Bronze tier defaults - uses root vault)
+        bronze_root = Path(__file__).parent.parent  # bronze/
+        project_root = bronze_root.parent  # AI-employee/
+        self.vault_path = os.getenv('VAULT_PATH', str(project_root / 'vault'))
         self.dropzone_path = os.getenv('DROPZONE_PATH', str(bronze_root / 'dropzone'))
         self.check_interval = int(os.getenv('FILESYSTEM_CHECK_INTERVAL', '5'))
         self.dry_run = os.getenv('DRY_RUN', 'true').lower() == 'true'

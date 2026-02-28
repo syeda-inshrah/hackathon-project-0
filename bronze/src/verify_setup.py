@@ -14,7 +14,8 @@ class SetupVerifier:
     """Verify Bronze tier setup is complete."""
 
     def __init__(self):
-        self.project_root = Path(__file__).parent.parent
+        self.bronze_root = Path(__file__).parent.parent  # bronze/
+        self.project_root = self.bronze_root.parent  # AI-employee/
         self.checks_passed = 0
         self.checks_failed = 0
         self.warnings = []
@@ -51,7 +52,8 @@ class SetupVerifier:
         """Verify all required directories exist."""
         print("\n[DIRECTORIES] Checking directory structure...")
 
-        required_dirs = [
+        # Vault directories (at project root - shared across tiers)
+        vault_dirs = [
             "vault",
             "vault/Needs_Action",
             "vault/Plans",
@@ -63,11 +65,19 @@ class SetupVerifier:
             "vault/Accounting",
             "vault/Briefings",
             "vault/Invoices",
+        ]
+
+        # Bronze tier directories (at bronze root)
+        bronze_dirs = [
             "src",
             "src/watchers",
             "src/mcp_servers",
             "src/utils",
             "dropzone",
+        ]
+
+        # Shared directories (at project root)
+        shared_dirs = [
             ".specify",
             ".specify/memory",
             "history",
@@ -75,13 +85,37 @@ class SetupVerifier:
         ]
 
         all_exist = True
-        for dir_path in required_dirs:
+
+        # Check vault directories at project root
+        for dir_path in vault_dirs:
             full_path = self.project_root / dir_path
             exists = full_path.exists() and full_path.is_dir()
             self.check(
-                f"Directory: {dir_path}",
+                f"Vault directory: {dir_path}",
                 exists,
-                f"Create with: mkdir -p {dir_path}"
+                f"Create with: mkdir -p {self.project_root / dir_path}"
+            )
+            all_exist = all_exist and exists
+
+        # Check bronze tier directories
+        for dir_path in bronze_dirs:
+            full_path = self.bronze_root / dir_path
+            exists = full_path.exists() and full_path.is_dir()
+            self.check(
+                f"Bronze directory: {dir_path}",
+                exists,
+                f"Create with: mkdir -p {self.bronze_root / dir_path}"
+            )
+            all_exist = all_exist and exists
+
+        # Check shared directories at project root
+        for dir_path in shared_dirs:
+            full_path = self.project_root / dir_path
+            exists = full_path.exists() and full_path.is_dir()
+            self.check(
+                f"Shared directory: {dir_path}",
+                exists,
+                f"Create with: mkdir -p {self.project_root / dir_path}"
             )
             all_exist = all_exist and exists
 
@@ -91,26 +125,59 @@ class SetupVerifier:
         """Verify all required core files exist."""
         print("\n[FILES] Checking core files...")
 
-        required_files = [
+        # Vault files (at project root - shared)
+        vault_files = [
             ("vault/Dashboard.md", "Obsidian dashboard"),
             ("vault/Company_Handbook.md", "Company policies"),
             ("vault/Business_Goals.md", "Business objectives"),
-            (".specify/memory/constitution.md", "Project constitution"),
-            ("README.md", "Project documentation"),
+        ]
+
+        # Bronze tier files (at bronze root)
+        bronze_files = [
             (".env.example", "Environment template"),
             (".gitignore", "Git ignore rules"),
             ("requirements.txt", "Python dependencies"),
             ("package.json", "Node.js dependencies"),
+            ("README.md", "Bronze tier documentation"),
+        ]
+
+        # Shared files (at project root)
+        shared_files = [
+            (".specify/memory/constitution.md", "Project constitution"),
         ]
 
         all_exist = True
-        for file_path, description in required_files:
+
+        # Check vault files at project root
+        for file_path, description in vault_files:
             full_path = self.project_root / file_path
             exists = full_path.exists() and full_path.is_file()
             self.check(
                 f"{description}: {file_path}",
                 exists,
-                f"File missing: {file_path}"
+                f"File missing: {full_path}"
+            )
+            all_exist = all_exist and exists
+
+        # Check bronze tier files
+        for file_path, description in bronze_files:
+            full_path = self.bronze_root / file_path
+            exists = full_path.exists() and full_path.is_file()
+            self.check(
+                f"{description}: bronze/{file_path}",
+                exists,
+                f"File missing: {full_path}"
+            )
+            all_exist = all_exist and exists
+
+        # Check shared files at project root
+        for file_path, description in shared_files:
+            full_path = self.project_root / file_path
+            exists = full_path.exists() and full_path.is_file()
+            self.check(
+                f"{description}: {file_path}",
+                exists,
+                f"File missing: {full_path}"
             )
             all_exist = all_exist and exists
 
@@ -129,7 +196,7 @@ class SetupVerifier:
 
         all_valid = True
         for file_path, description in python_files:
-            full_path = self.project_root / file_path
+            full_path = self.bronze_root / file_path
             exists = full_path.exists()
 
             if exists:
@@ -137,16 +204,16 @@ class SetupVerifier:
                 try:
                     with open(full_path, 'r', encoding='utf-8') as f:
                         compile(f.read(), file_path, 'exec')
-                    self.check(f"{description}: {file_path}", True)
+                    self.check(f"{description}: bronze/{file_path}", True)
                 except SyntaxError as e:
                     self.check(
-                        f"{description}: {file_path}",
+                        f"{description}: bronze/{file_path}",
                         False,
                         f"Syntax error: {e}"
                     )
                     all_valid = False
             else:
-                self.check(f"{description}: {file_path}", False, "File missing")
+                self.check(f"{description}: bronze/{file_path}", False, "File missing")
                 all_valid = False
 
         return all_valid

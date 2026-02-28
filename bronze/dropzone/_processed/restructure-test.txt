@@ -1,0 +1,10 @@
+Test file for restructured Bronze tier with root vault.
+
+This file tests that the FileSystemWatcher correctly:
+- Detects files in bronze/dropzone/
+- Creates action files in root vault/Needs_Action/
+- Logs to root vault/Logs/
+- Archives to bronze/dropzone/_processed/
+
+Date: 2026-03-01
+Test: Root vault integration

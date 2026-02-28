@@ -20,23 +20,39 @@ This is the Bronze tier implementation of the Personal AI Employee - a minimal v
 
 ### Architecture
 ```
-bronze/
-├── vault/                    # Obsidian vault (knowledge base)
-│   ├── Dashboard.md         # Real-time status
-│   ├── Company_Handbook.md  # Rules and policies
-│   ├── Business_Goals.md    # Objectives and metrics
-│   └── [folders]            # Task management folders
-├── src/
-│   ├── watchers/            # Perception layer
-│   │   ├── base_watcher.py
-│   │   └── filesystem_watcher.py
-│   ├── orchestrator.py      # Coordinator
-│   └── verify_setup.py      # Verification script
-├── dropzone/                # File drop zone
-└── .env.example             # Configuration template
+AI-employee/                     # Project root
+├── vault/                       # Shared Obsidian vault (ALL TIERS)
+│   ├── Dashboard.md            # Real-time status
+│   ├── Company_Handbook.md     # Rules and policies
+│   ├── Business_Goals.md       # Objectives and metrics
+│   ├── Needs_Action/           # Incoming tasks
+│   ├── Plans/                  # Execution plans
+│   ├── Done/                   # Completed tasks
+│   └── Logs/                   # Audit logs
+├── bronze/                      # Bronze tier implementation
+│   ├── src/
+│   │   ├── watchers/           # Perception layer
+│   │   │   ├── base_watcher.py
+│   │   │   └── filesystem_watcher.py
+│   │   ├── orchestrator.py     # Coordinator
+│   │   └── verify_setup.py     # Verification script
+│   ├── dropzone/               # File drop zone
+│   ├── .env.example            # Configuration template
+│   ├── requirements.txt        # Python dependencies
+│   └── README.md               # This file
+└── .specify/                    # Shared project files
+    └── memory/constitution.md  # Project principles
 ```
 
+**Key Architecture Decision**: The vault is at the root level and shared across all tiers (bronze, silver, gold, platinum). This ensures:
+- Single source of truth for all data
+- Obsidian opens one vault, not multiple
+- All tiers read from and write to the same knowledge base
+- No data duplication between tiers
+
 ## Quick Start (5 minutes)
+
+**Important**: The vault is at the project root (`../vault`), not inside the bronze directory. All tiers share the same vault.
 
 ### 1. Install Dependencies
 ```bash
@@ -59,11 +75,11 @@ python src/orchestrator.py
 ### 4. Test with a File
 In another terminal:
 ```bash
-# Create a test file
+# Create a test file in bronze dropzone
 echo "Test invoice for Client A" > dropzone/test.txt
 
-# Wait 5 seconds, then check
-ls vault/Needs_Action/
+# Wait 5 seconds, then check the ROOT vault
+ls ../vault/Needs_Action/
 ```
 
 You should see:
@@ -72,7 +88,8 @@ You should see:
 
 ### 5. Process with Claude Code
 ```bash
-cd vault
+# Open the ROOT vault in Claude Code (not bronze/vault)
+cd ../vault
 claude "Check /Needs_Action and tell me what files need processing"
 ```
 
