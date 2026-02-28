@@ -13,8 +13,15 @@ from typing import List, Dict, Any, Optional
 from datetime import datetime
 import shutil
 import hashlib
+import sys
 
-from .base_watcher import BaseWatcher
+# Handle both package import and standalone execution
+try:
+    from .base_watcher import BaseWatcher
+except ImportError:
+    # Add parent directory to path for standalone execution
+    sys.path.insert(0, str(Path(__file__).parent.parent))
+    from watchers.base_watcher import BaseWatcher
 
 
 class FileSystemWatcher(BaseWatcher):
@@ -351,16 +358,16 @@ def main():
 
     # Test connection
     if watcher.test_connection():
-        print(f'✅ FileSystemWatcher initialized successfully')
-        print(f'📁 Monitoring: {dropzone_path}')
-        print(f'🔄 Check interval: {check_interval}s')
-        print(f'🧪 Dry run: {dry_run}')
+        print(f'[OK] FileSystemWatcher initialized successfully')
+        print(f'[MONITORING] {dropzone_path}')
+        print(f'[INTERVAL] Check every {check_interval}s')
+        print(f'[DRY RUN] {dry_run}')
         print('\nPress Ctrl+C to stop...\n')
 
         # Run watcher
         watcher.run()
     else:
-        print('❌ Failed to initialize watcher')
+        print('[ERROR] Failed to initialize watcher')
         exit(1)
 
 
