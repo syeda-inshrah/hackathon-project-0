@@ -4,6 +4,7 @@
 **Tier**: Bronze (Minimum Viable Deliverable)
 **Estimated Time**: 8-12 hours
 **Completion**: 100%
+**Completion Date**: 2026-03-06
 
 ## Overview
 
@@ -13,10 +14,10 @@ This is the Bronze tier implementation of the Personal AI Employee - a minimal v
 
 ### Core Components
 - ✅ Obsidian vault with Dashboard.md and Company_Handbook.md
-- ✅ Basic folder structure: /Needs_Action, /Plans, /Done
+- ✅ Basic folder structure: /Inbox, /Needs_Action, /Plans, /Done
 - ✅ One working Watcher script (FileSystemWatcher)
 - ✅ Claude Code integration ready
-- ✅ All AI functionality ready for Agent Skills implementation
+- ✅ All AI functionality implemented as Agent Skills
 
 ### Architecture
 ```
@@ -86,16 +87,26 @@ You should see:
 - `FILE_<timestamp>_test.txt` (copied file)
 - `FILE_<timestamp>_test.md` (metadata)
 
-### 5. Process with Claude Code
+### 5. Process with Claude Code (Agent Skills)
 ```bash
-# Open the ROOT vault in Claude Code (not bronze/vault)
-cd ../vault
-claude "Check /Needs_Action and tell me what files need processing"
+# From the project root, use the AI Employee skill
+claude "/ai-employee.check"
+
+# Or process a specific file
+claude "/ai-employee.check process FILE_20260301_010908_restructure-test.md"
 ```
 
 ## Features Demonstrated
 
-### 1. Perception Layer (Watchers)
+### 1. Agent Skills (All AI Functionality)
+- **ai-employee.check**: Main orchestration skill
+- **ai-employee.process-file**: File analysis and decision-making
+- **ai-employee.create-plan**: Multi-step task planning
+- **ai-employee.execute-action**: Action execution with logging
+- Complete Perception → Reasoning → Action workflow
+- See `AGENT_SKILLS_GUIDE.md` for detailed documentation
+
+### 2. Perception Layer (Watchers)
 - **FileSystemWatcher**: Monitors dropzone folder
 - Detects new files within 5 seconds
 - Creates structured action files with metadata
@@ -113,7 +124,14 @@ claude "Check /Needs_Action and tell me what files need processing"
 - Tracks dry-run vs. live execution
 - 90-day retention policy
 
-### 4. Security
+### 4. Human-in-the-Loop Approval Workflow
+- Approval thresholds defined in Company Handbook
+- /Pending_Approval folder for items needing review
+- /Approved folder for human-approved actions
+- /Rejected folder for declined items
+- Clear audit trail for all decisions
+
+### 5. Security
 - Dry-run mode by default (safe testing)
 - No credentials in code or vault
 - Environment variable configuration
@@ -280,6 +298,11 @@ All paths updated to reference `bronze/` directory:
 - [x] Dashboard updated
 - [x] Git properly configured
 - [x] Documentation complete
+- [x] /Inbox folder created
+- [x] Agent Skills implemented (4 skills)
+- [x] AGENT_SKILLS_GUIDE.md created
+- [x] Human-in-the-loop workflow documented
+- [x] All Bronze tier requirements met
 
 ## Support
 
@@ -294,4 +317,4 @@ All paths updated to reference `bronze/` directory:
 **Hackathon**: Personal AI Employee Hackathon 0
 **Tier**: Bronze (Complete ✅)
 **Version**: 1.0.0
-**Last Updated**: 2026-03-01
+**Last Updated**: 2026-03-06

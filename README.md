@@ -35,12 +35,14 @@ AI-employee/
 **Location**: `bronze/`
 **Status**: Tested and verified (40/40 checks passed)
 **Time**: 8-12 hours (completed)
+**Completion Date**: 2026-03-06
 
 **Deliverables**:
 - ✅ Obsidian vault with Dashboard.md and Company_Handbook.md
-- ✅ Basic folder structure: /Needs_Action, /Plans, /Done
+- ✅ Complete folder structure: /Inbox, /Needs_Action, /Plans, /Done
 - ✅ One working Watcher script (FileSystemWatcher)
-- ✅ Claude Code integration ready
+- ✅ Claude Code integration with Agent Skills
+- ✅ Four Agent Skills (check, process-file, create-plan, execute-action)
 - ✅ Verification script (40 automated checks)
 - ✅ End-to-end testing complete
 
@@ -59,9 +61,12 @@ cd bronze
 pip install -r requirements.txt
 python src/verify_setup.py
 python src/orchestrator.py
+
+# In another terminal, use Agent Skills
+claude "/ai-employee.check"
 ```
 
-See `bronze/README.md` for detailed documentation.
+See `bronze/README.md` and `bronze/AGENT_SKILLS_GUIDE.md` for detailed documentation.
 
 ### Silver Tier 🔄 READY TO START
 **Location**: `silver/` (to be created)
@@ -175,10 +180,13 @@ echo "Test invoice" > dropzone/test.txt
 - "Open folder as vault"
 - Select `bronze/vault`
 
-6. **Process with Claude Code**:
+6. **Process with Agent Skills**:
 ```bash
-cd bronze/vault
-claude "Check /Needs_Action and tell me what files need processing"
+# From project root
+claude "/ai-employee.check"
+
+# Or check status only
+claude "/ai-employee.check status"
 ```
 
 ## Development Workflow
@@ -283,4 +291,4 @@ MIT License - See LICENSE file for details
 **Hackathon**: Personal AI Employee Hackathon 0
 **Current Status**: Bronze Tier Complete ✅
 **Version**: 1.0.0 (Bronze)
-**Last Updated**: 2026-03-01
+**Last Updated**: 2026-03-06
