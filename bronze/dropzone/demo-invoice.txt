@@ -1,0 +1,20 @@
+INVOICE #2026-001
+
+Date: March 6, 2026
+From: Your Business Name
+To: ABC Corporation
+
+Description: Web Development Services
+- Frontend development: 8 hours @ $150/hr = $1,200
+- Backend API integration: 4 hours @ $150/hr = $600
+- Testing and deployment: 2 hours @ $150/hr = $300
+
+TOTAL AMOUNT DUE: $2,100.00
+
+Payment Terms: Net 30
+Due Date: April 5, 2026
+
+Please remit payment to:
+Bank: Example Bank
+Account: 1234-5678-9012
+Reference: INV-2026-001
