@@ -1,0 +1,6 @@
+Invoice #DEMO-001
+Date: 2026-03-07
+Client: Demo Client A
+Amount: $50.00
+Services: Testing (1 hour @ $50/hr)
+Payment Terms: Net 30
